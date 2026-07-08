@@ -1,0 +1,23 @@
+{
+  "name": "luna-desktop-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend\" \"npm run dev -w electron-app\"",
+    "build": "npm run build --workspaces --if-present",
+    "package": "npm run build -w frontend && npm run build -w backend && npm run package -w electron-app"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "7zip-bin": "^5.2.0",
+    "dotenv": "^16.3.1"
+  }
+}

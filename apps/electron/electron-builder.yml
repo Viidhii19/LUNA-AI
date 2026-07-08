@@ -1,0 +1,30 @@
+appId: com.luna.assistant
+productName: Luna AI
+npmRebuild: false
+asar: true
+directories:
+  output: dist/build
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../frontend/dist
+    to: frontend/dist
+  - from: ../backend/dist
+    to: backend/dist
+  - from: ../backend/package.json
+    to: backend/package.json
+  - from: ../../packages/database
+    to: packages/database
+win:
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Luna AI
